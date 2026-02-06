@@ -4,10 +4,12 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://vinlegend1.github.io',
+	base: '/floating-dimsum',
 	integrations: [
 		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+			title: 'Dimsum',
+			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/vinlegend1/floating-dimsum' }],
 			sidebar: [
 				{
 					label: 'Guides',
