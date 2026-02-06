@@ -1,0 +1,111 @@
+---
+title: Module 2 Hardware Assembly and Calibration
+description: The immediate module follows a brief introduction to USG-USV principles. The module shall emphasize hardware assembly and calibration to facilitate ease of use in subsequent modules, serving as the primary manual throughout the learning experience.
+---
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Module Objectives and Preparation
+In this module, the students are expected to be able to:
+- Assemble the core structure of the UGV-USV with an understanding of the concepts and principles involved.
+- Explain the component placement and their role, and how they affect the stability and navigation.
+- Understand the thought process behind the material selection and the series of things that are crucial in a UGV-USV.
+- Perform recommended calibration checks before software configuration.
+
+Pull out the modular compartments and assemble the UGV-USV as instructed. Major reminders:
+- Do NOT connect the battery unless instructed to do so
+- In the whole duration of this and succeeding modules, keep liquids away from exposed electronics
+- Always verify the polarity before powering any system
+- Do NOT force any component that does not initially fit unless told to do so
+
+## The Core
+### 2.1.1: Optimum Materials
+Before starting the assembly, you must first understand the implications of every decision made in the UGV-USV design, and it all begins with the materials selection.
+
+Materials selection is a battle of compromises, and is greatly magnified for USVs due to the need for lightweight to support float, yet rigid enough to withstand mechanical stresses. Some common materials are listed below with their corresponding pros and cons:
+Here is the content from your images converted into a single, clean Markdown table for your documentation:
+
+| Material | Pros | Cons |
+| --- | --- | --- |
+| **ABS or PLA (3D printed)** | Allow complex design, perfect for modularity and swapping of components (e.g., wheels for thrusters). | The 3D printed parts are naturally porous, with additional manufacturing and fabrication methods involved to make them watertight. |
+| **High-Density Polyethylene (HDPE)** | Durable and waterproof. Acrylic is advantageous for educational purposes as it is transparent. | Heavy and harder to modify without power tools. |
+| **Aluminum** | Excellent strength-to-weight ratio and acts as a heat sink for hot electronics. | Expensive and prone to corrosion when used in seawater without proper coating. |
+| **Polyethylene Terephthalate Glycol (PETG) (3D printed)** | Ease of printing, durable, and have environmental resistance. Naturally water-resistant. | Sticky when printed, difficult to remove supports, susceptible to scratches. |
+
+### 2.1.2: Buoyancy and Stability
+
+<Tabs>
+  <TabItem label="UGV">
+Whether on land or water, the vehicle is governed by the center of gravity and the center of buoyancy.
+To begin, the center of gravity (CoG) is a single point where the total weight of the USV is focused. It is known that gravity pulls downward from this point and is determined by where the heaviest payload (e.g., battery, motor, and frame) is located. 
+The CoG is crucial for maintaining the stability of surface vehicles, and the goal is to reduce this value as much as possible, as a higher CoG increases the risk of tipping over in waves. Naturally, there are cases where a high CoG is unavoidable, such as when used for search-and-rescue operations in flooded and debris-heavy areas, where the electronics must be placed in a higher location, though trading off the possibility of tipping. 
+The CoG of the UGV must be low and wide to prevent it from flipping over. The core difference between it and the USV is how it needs both the CoG and the CoB to be aligned vertically.
+
+> To-Do: Grab the assembled wheels and place them on an incline as shown below. At this point, no electronics are yet involved. Push the sides of the vehicle slightly and observe how fast it springs back. Make a mental note for the same activity for the USV and compare results.
+
+https://www.me.psu.edu/cimbala/me320/Lesson_Notes/Fluid_Mechanics_Lesson_03D.pdf 
+10.1007/s10846-022-01573-9
+
+
+  </TabItem>
+  <TabItem label="USV">
+  Buoyancy is one of the primary considerations in a USV, as the working condition of any surface vehicle must enable it to float and freely traverse the water surface. According to Archimedes' Principle, the upward buoyant force acting on a submerged body equals the weight of the fluid displaced by the body, often acting at the centroid of the displaced volume. 
+Some common terms that are encountered are the center of gravity and the center of buoyancy. The terms are explained in relation to a USV. 
+To begin, the center of gravity (CoG) is a single point where the total weight of the USV is focused. It is known that gravity pulls downward from this point and is determined by where the heaviest payload (e.g., battery, motor, and frame) is located. 
+The CoG is crucial for maintaining the stability of surface vehicles, and the goal is to reduce this value as much as possible, as a higher CoG increases the risk of tipping over in waves. Naturally, there are cases where a high CoG is unavoidable, such as when used for search-and-rescue operations in flooded and debris-heavy areas, where the electronics must be placed in a higher location, though trading off the possibility of tipping. 
+On the other hand, the center of buoyancy (CoB) is the center of the volume of the water that the hull/s displaces. The buoyant force pushes upward at this point, where its location is dependent on the shape of the hull that is submerged. The CoB is not stationary as it shifts as the boat tilts. When the boat lopsided, the displaced water changed, shifting the CoB and creating a force that pushes the boat to its initial position.
+Think of these two key players as two points in a vertical line cutting between the USV. To classify USV as stable, the CoG (pulling down) and the CoB (pushing up) are aligned. When the boat sways, the CoB moves, creating a relation between the downward pull of gravity and the upward push of buoyancy. 
+As the kit is a hybrid vehicle, swapping the wheels for thrusters and vice versa changes the weight distribution. In both cases, the CoG and the CoB must remain correctly aligned to prevent flipping.
+
+> To-Do:
+Grab the assembled hulls and place them on a body of water as shown below. At this point, no electronics are yet involved. Push the sides of the vehicle slightly and observe how fast it springs back. Make a mental note for the same activity for the UGV and compare results.
+
+https://www.me.psu.edu/cimbala/me320/Lesson_Notes/Fluid_Mechanics_Lesson_03D.pdf 
+10.1007/s10846-022-01573-9
+
+  </TabItem>
+</Tabs>
+
+### 2.1.3: The Power Path and Payload
+<Tabs>
+    <TabItem label="UGV">
+Make sure the electronics are not yet engaged at this point unless instructed to do so. 
+After the hulls/wheels are identified and assembled, the power system can now be implemented. Firstly, you need to understand the whys and hows of powering up a UGV-USV, which is the equivalent of the human anatomy’s circulatory system, involving the heart. Identifying the power path is what the UGV-USV will need to think, sense, and move—provided that the electrical power is stable.
+Within the box of compartments, you will find the following: a battery, a power PCB, a flight controller (Pixhawk), and a companion computer (Raspberry Pi). All of which are shown below. A battery is the energy source, the heart of the UGV-USV. The power PCB regulates and distributes voltage to match the robot's settings. This is done to prevent damage to the components, and may result in poor performance. This performance affects the flight controller and companion computer, essential power consumers responsible for the movement of the UGV-USV.
+As an extension of the power module's role, remember that most unmanned vehicles operate on ____ batteries and require a high output voltage. However, flight controllers and companion computers typically only consume 5 volts. To prevent damage, the power module steps down the voltage to safe levels, basically serving as a security guard, allowing only the needed voltage to enter. It also helps in filtering the electrical noise produced by motors and thrusters.
+
+> To-Do:
+	Now, pull out the battery, power PCB, flight controller (Pixhawk), and companion computer (Raspberry Pi). Follow this order strictly, but do NOT connect them yet:
+	Battery —> Power Module —> Subsystems
+	Do remember that incorrect polarity is the common cause of a system failure. The standard color convention is red for positive (+) and black for negative (-).
+
+</TabItem>
+<TabItem label="USV">
+Make sure the electronics are not yet engaged at this point unless instructed to do so. 
+	After the hulls/wheels are identified and assembled, the power system can now be implemented. Firstly, you need to understand the whys and hows of powering up a UGV-USV, which is the equivalent of the human anatomy’s circulatory system, involving the heart. Identifying the power path is what the UGV-USV will need to think, sense, and move—provided that the electrical power is stable.
+	Within the box of compartments, you will find the following: a battery, a power PCB, a flight controller (Pixhawk), and a companion computer (Raspberry Pi). All of which are shown below. A battery is the energy source, the heart of the UGV-USV. The power PCB regulates and distributes voltage to match the robot's settings. This is done to prevent damage to the components, and may result in poor performance. This performance affects the flight controller and companion computer, essential power consumers responsible for the movement of the UGV-USV.
+	As an extension of the power module's role, remember that most unmanned vehicles operate on ____ batteries and require a high output voltage. However, flight controllers and companion computers typically only consume 5 volts. To prevent damage, the power module steps down the voltage to safe levels, basically serving as a security guard, allowing only the needed voltage to enter. It also helps in filtering the electrical noise produced by motors and thrusters.
+
+</TabItem>
+</Tabs>
+
+2.1.4: Companion Computer
+	After you have established the heart, the brain will be next in line. The brain of the UGV-USV is the companion computer, while the flight controller is the robot’s reflex system. The Raspberry Pi is responsible for processing camera and sensor data, running high-level algorithms, and making mission-level decisions. Remember, its job does not directly move the vehicle; instead, it sends a command to the Pixhawk.
+	But how do they communicate? This is done through MAVLink, which sends the commands (e.g., move forward, wait for x seconds), receives telemetry (e.g., position, orientation, battery voltage), and allows supervision. Basically, the Pixhawk remains the authority on the stability and safety of the robot.
+
+To-Do:
+	At this point, your UGV should be similar to the figure shown below. In case some of your sections are missing, please consult this module’s To-Do sections again. For this lesson, make sure that it is in UGV mode (swap with wheels).
+	
+
+
+2.1.5: Waterproofing
+	As this modular kit is intended as an educational guide for USV, waterproofing is important. To ensure that this step is done correctly, the countermeasures for this are conducted for you. However, students need to understand how waterproofing is achieved to utilize it in their own designs.
+	As this is a hybrid modular kit, waterproofing is done in the UGV for the sake of the USV. But the waterproofing also protects against dust, so the sealing and any countermeasure against water work against dust.
+	The sealing system for waterproofing consists of the PETG material and a rubber gasket. The PETG-based compartments are naturally water-resistant, so the emphasis is on the rubber gasket for enhanced sealing.
+
+
+Lesson 2.2: The Digital Brain
+
+2.2.1 Connecting to the Station
+2.2.2 Accelerometer Calibration
+2.2.3 Compass Calibration 
+2.2.4 Setting the "Vehicle Type"
